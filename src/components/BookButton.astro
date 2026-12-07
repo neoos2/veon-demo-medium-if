@@ -1,0 +1,12 @@
+---
+// The one booking action: ClinicCards online booking (company.contacts.booking), opens in a new tab.
+import Icon from "./Icon.astro";
+import { contacts } from "../data/clinic";
+interface Props { class?: string; rec?: string; label?: string; }
+const { class: cls, rec, label = "Записатися онлайн" } = Astro.props;
+---
+<a class:list={["btn", "btn--accent", cls]} href={contacts.booking} target="_blank" rel="noopener" data-rec={rec}>
+  <span>{label}</span>
+  <Icon name="external" class="btn__icon" />
+  <span class="visually-hidden">(відкриється сервіс онлайн-запису)</span>
+</a>

@@ -1,0 +1,37 @@
+---
+import { Picture } from "astro:assets";
+import Section from "./Section.astro";
+import FutureLink from "./FutureLink.astro";
+import { FUTURE } from "../data/clinic";
+import team from "../assets/img/team.jpg";
+const facts = [
+  { h: "Гарантія 3 роки на імплантацію", p: "Імплантати Osstem і MegaGen — з гарантією виробника." },
+  { h: "Лікування під мікроскопом", p: "" },
+  { h: "Внутрішньоротовий сканер і 3D-моделювання", p: "Для планування імплантації." },
+  { h: "Професійна гігієна Air Flow", p: "" },
+  { h: "Матеріали", p: "MegaGen, Osstem, Tokuyama, Kuraray, Chirana, 3M, Beyond." },
+];
+---
+<Section id="clinic" rec="WA-R02" class="section clinic">
+  <div class="container clinic__grid">
+    <div class="clinic__main">
+      <h2>Клініка</h2>
+      <p class="clinic__manifest">Приймаємо пацієнтів <span data-rec="R-B02">з&nbsp;2008 року</span>. «Medium» — спільна сімейна справа подружжя Костянтина і&nbsp;Наталії Шевчик. Коронки та інші елементи для протезування й&nbsp;відновлення зубів виготовляє власна зуботехнічна лабораторія.</p>
+      <figure class="clinic__photo">
+        <Picture src={team} formats={["avif", "webp"]} widths={[411]} sizes="411px" alt="Команда клініки «Medium» у формі з логотипом клініки" loading="lazy" />
+        <figcaption>Команда клініки «Medium»</figcaption>
+      </figure>
+    </div>
+    <div class="clinic__side">
+      <ul class="facts">
+        {facts.map((f) => (
+          <li class="fact">
+            <h3 class="fact__h">{f.h}</h3>
+            {f.p && <p class="fact__p">{f.p}</p>}
+          </li>
+        ))}
+      </ul>
+      <p class="clinic__more"><FutureLink note={FUTURE}>Детальніше про клініку</FutureLink></p>
+    </div>
+  </div>
+</Section>

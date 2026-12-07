@@ -1,0 +1,53 @@
+---
+import Section from "./Section.astro";
+import BookButton from "./BookButton.astro";
+import Phones from "./Phones.astro";
+import { contacts } from "../data/clinic";
+---
+<Section id="first-visit" class="fv">
+  <div class="container fv__grid">
+    <h2>Перший візит</h2>
+    <div class="fv__main">
+      <div class="fv__prices">
+        <div class="fv__price">
+          <p class="fv__num">800 грн</p>
+          <p class="fv__what">Консультація спеціаліста зі складанням плану лікування</p>
+        </div>
+        <div class="fv__price">
+          <p class="fv__num">200 грн</p>
+          <p class="fv__what">Огляд</p>
+        </div>
+      </div>
+      <div class="fv__steps">
+        <h3 class="fv__steps-h">Що може входити в перший візит</h3>
+        <ul class="steps">
+          <li>Огляд ротової порожнини, емалі та ясен</li>
+          <li>Оцінка стану зубів і попереднього лікування</li>
+          <li>Призначення потрібних методів діагностики</li>
+          <li>Постановка діагнозу</li>
+          <li>Складання плану лікування</li>
+          <li>Узгодження плану, послідовності послуг і вартості</li>
+        </ul>
+      </div>
+    </div>
+    <div class="fv__side">
+      <p class="fv__when">Записуємо у&nbsp;день звернення або протягом кількох днів, до&nbsp;2&nbsp;тижнів.</p>
+      <ul class="ways">
+        <li class="way">
+          <h3 class="way__h">Онлайн</h3>
+          <p class="way__p">Оберіть зручний час у&nbsp;сервісі онлайн-запису ClinicCards.</p>
+          <BookButton />
+        </li>
+        <li class="way">
+          <h3 class="way__h">Телефоном</h3>
+          <p class="way__p" data-rec="R-U09,GA-R02">{contacts.hours}. {contacts.weekend}.</p>
+          <Phones />
+        </li>
+        <li class="way">
+          <h3 class="way__h">Листом</h3>
+          <a class="way__mail" href={`mailto:${contacts.email}`}>{contacts.email}</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</Section>

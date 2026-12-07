@@ -1,0 +1,12 @@
+---
+// Both clinic phones, each its own tel: link, with a visible word between them.
+import { contacts } from "../data/clinic";
+interface Props { class?: string; }
+const { class: cls } = Astro.props;
+const [p1, p2] = contacts.phones;
+---
+<p class:list={["phones", cls]}>
+  <a class="phones__link" href={p1.href}>{p1.label}</a>
+  <span class="phones__or">або</span>
+  <a class="phones__link" href={p2.href}>{p2.label}</a>
+</p>

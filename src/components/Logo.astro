@@ -1,0 +1,9 @@
+---
+// Client logo (SVG from the current site, unchanged); always leads to the top of the homepage.
+import logo from "../assets/img/logo.svg";
+interface Props { class?: string; }
+const { class: cls } = Astro.props;
+---
+<a class:list={["logo", cls]} href="#top">
+  <img src={logo.src} width="112" height="34" alt="Medium — стоматологічна клініка, на початок сторінки" />
+</a>

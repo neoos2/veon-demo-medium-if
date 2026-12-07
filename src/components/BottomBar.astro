@@ -1,0 +1,14 @@
+---
+// Phone-only bar (concept §8.6, R-U01): appears after the hero actions scroll away, hides at #contacts.
+import Icon from "./Icon.astro";
+import BookButton from "./BookButton.astro";
+import { contacts } from "../data/clinic";
+const main = contacts.phones[0];
+---
+<div class="bar" data-bar data-rec="R-U01,GA-R02">
+  <a class="btn btn--line bar__call" href={main.href}>
+    <Icon name="phone" class="btn__icon" />
+    <span>Зателефонувати</span>
+  </a>
+  <BookButton class="bar__book" label="Записатися" />
+</div>

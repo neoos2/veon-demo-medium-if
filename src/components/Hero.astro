@@ -1,0 +1,59 @@
+---
+import { Picture } from "astro:assets";
+import Section from "./Section.astro";
+import Icon from "./Icon.astro";
+import BookButton from "./BookButton.astro";
+import { contacts, situations } from "../data/clinic";
+import kostiantyn from "../assets/img/kostiantyn-shevchyk.jpg";
+import nataliia from "../assets/img/nataliia-shevchyk.jpg";
+const main = contacts.phones[0];
+const founders = [
+  { img: kostiantyn, name: "Костянтин Шевчик", role: "головний лікар, хірург, ортопед", mod: "k" },
+  { img: nataliia, name: "Наталія Шевчик", role: "терапевт, пародонтолог", mod: "n" },
+];
+---
+<Section id="hero" rec="WA-R01" class="hero">
+  <div class="container hero__grid">
+    <div class="hero__copy">
+      <h1 class="hero__title">Стоматологія <span class="nowrap">родини Шевчик</span> <span class="nowrap"><span class="hero__keep">в Івано-</span>Франківську</span></h1>
+      <p class="hero__lead">Сімейна клініка <span data-rec="R-B02,SM-R011">з&nbsp;2008 року</span>: лікування, протезування, імплантація й&nbsp;ортодонтія в&nbsp;одних стінах, з&nbsp;власною зуботехнічною лабораторією.</p>
+      <div class="hero__actions" data-hero-actions data-rec="R-U01,R-U02,GA-R02,SM-R009,MA-R03">
+        <BookButton class="hero__book" />
+        <a class="btn btn--line hero__call nowrap" href={main.href}>
+          <Icon name="phone" class="btn__icon" />
+          <span class="hero__call-wide">{main.label}</span>
+          <span class="hero__call-narrow">Зателефонувати</span>
+        </a>
+      </div>
+      <ul class="hero__facts">
+        <li>Запис у&nbsp;день звернення або протягом кількох днів</li>
+        <li data-rec="R-U09,GA-R02">{contacts.hours}</li>
+      </ul>
+    </div>
+    <div class="hero__founders">
+      {founders.map((f, i) => (
+        <figure class:list={["founder", `founder--${f.mod}`]}>
+          <div class="founder__frame">
+            <Picture src={f.img} formats={["avif", "webp"]} widths={[200, 300, 510]} sizes="(min-width: 1024px) 260px, 40vw" alt={`${f.name}, ${f.role}`} loading="eager" fetchpriority={i === 0 ? "high" : "auto"} class="founder__img" />
+          </div>
+          <figcaption class="founder__cap"><span class="founder__name">{f.name}</span> <span class="founder__role">{f.role}</span></figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+  <div class="board">
+    <div class="container board__inner">
+      <p class="board__q" id="board-q">З чим ви прийшли?</p>
+      <ul class="board__list" aria-labelledby="board-q">
+        {situations.map((s) => (
+          <li class="board__item">
+            <a class="board__link" href={`#sit-${s.id}`} data-open={s.id}>
+              <span class="board__text">{s.short}</span>
+              <Icon name="arrow" class="board__arrow" />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</Section>

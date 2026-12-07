@@ -1,0 +1,64 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Situations from "../components/Situations.astro";
+import FirstVisit from "../components/FirstVisit.astro";
+import Clinic from "../components/Clinic.astro";
+import Doctors from "../components/Doctors.astro";
+import Contacts from "../components/Contacts.astro";
+import Footer from "../components/Footer.astro";
+import BottomBar from "../components/BottomBar.astro";
+import "../styles/site.css";
+import geoCyr from "../assets/fonts/geologica-cyrillic-wght-normal.woff2?url";
+import { contacts, doctors } from "../data/clinic";
+
+const title = "Стоматологія Medium в Івано-Франківську — сімейна клініка";
+const description = "Сімейна стоматологія Medium в Івано-Франківську з 2008 року: лікування, імплантація, протезування, брекети. Власна лабораторія, ціни на сайті. Запис онлайн.";
+
+// JSON-LD (concept §8.7): no geo (address K-001), no rating (C-014), offers only for fixed prices.
+const ld = {
+  "@context": "https://schema.org",
+  "@type": "Dentist",
+  name: "Medium",
+  description,
+  telephone: contacts.phones.map((p) => p.href.replace("tel:", "")),
+  email: contacts.email,
+  address: { "@type": "PostalAddress", streetAddress: "вул. Курінного Чорноти, 2", addressLocality: "Івано-Франківськ", addressCountry: "UA" },
+  openingHours: "Mo-Fr 09:00-19:00",
+  foundingDate: "2008",
+  sameAs: [contacts.instagram, contacts.facebook],
+  founder: [
+    { "@type": "Person", name: "Костянтин Шевчик", jobTitle: doctors[0].role },
+    { "@type": "Person", name: "Наталія Шевчик", jobTitle: doctors[1].role },
+  ],
+  employee: doctors.map((d) => ({ "@type": "Person", name: d.name, jobTitle: d.role })),
+  makesOffer: [
+    { "@type": "Offer", name: "Огляд", price: "200", priceCurrency: "UAH" },
+    { "@type": "Offer", name: "Консультація спеціаліста зі складанням плану лікування", price: "800", priceCurrency: "UAH" },
+  ],
+};
+---
+<Base lang="uk" title={title} description={description} mainRec="R-U07,R-S01,R-S02,R-S03,R-S04,R-S05,R-S06,R-S08,SE-R01,SE-R04,GA-R03">
+  <Fragment slot="head">
+    <link rel="preload" href={geoCyr} as="font" type="font/woff2" crossorigin />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="uk_UA" />
+    <meta property="og:image" content="og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <script is:inline type="application/ld+json" data-rec="SE-R01" set:html={JSON.stringify(ld)} />
+  </Fragment>
+  <Header slot="header" />
+  <Hero />
+  <Situations />
+  <FirstVisit />
+  <Clinic />
+  <Doctors />
+  <Contacts />
+  <Fragment slot="footer">
+    <Footer />
+    <BottomBar />
+  </Fragment>
+</Base>
+<script>import "../scripts/site.ts";</script>

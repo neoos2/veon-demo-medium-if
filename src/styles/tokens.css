@@ -1,0 +1,125 @@
+/* Hallmark · shape: reception-desk · genre: modern-minimal · theme: custom · job: book · idea: "Сторінка розмовляє як адміністратор сімейної клініки: питає, з чим ви прийшли, і чесно називає ціну, лікаря і спосіб записатися" · vibe: "clean clinic, family, priced, direct, calm green"
+ * paper: #F6F7F3 · accent: #EA682E · display: Geologica · body: Fixel Text · hero: family-name headline left, two founder portraits right, full-width green board of six patient situations · nav: light sticky bar with five anchors, phone and booking button; phone: Меню + bottom booking bar · footer: light surface band with logo, contacts, legal future links, socials · imagery: client photos · signature: a sentence of six patient situations that opens the priced tab for each
+ * axes: cool-white/geologica/clinic-orange · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: P, the argument is honesty of price; the price sits in the same row as every service and 800 грн is the largest thing in the first-visit block */
+/* Hallmark · answered F4 · the second fill is the open situation tab (a tab state on the surface tint with a brand edge), not a button; the only filled button recipe is .btn--accent for booking */
+/* Hallmark · dismissed 49 · the call button shows either the number (desktop) or «Зателефонувати» (phone), never both; .btn and .nowrap set white-space: nowrap */
+/* Hallmark · dismissed F20 · the board is one sentence of six situations set inline and wrapping like prose (signature), not a grid of items; the line break follows the words */
+/* Line 1 of this file is the Hallmark stamp (docs/process/hallmark.md): fill it from design/concept.md; waivers go right below it. */
+/* Client design tokens: design/concept.md §8.3–8.5, veon-concept (colors, fonts). */
+
+@font-face {
+  font-family: "Geologica";
+  src: url("../assets/fonts/geologica-cyrillic-wght-normal.woff2") format("woff2-variations");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Geologica";
+  src: url("../assets/fonts/geologica-latin-wght-normal.woff2") format("woff2-variations");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Fixel Text";
+  src: url("../assets/fonts/fixel-text-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Fixel Text";
+  src: url("../assets/fonts/fixel-text-semibold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+/* Metric-matched fallbacks: less layout shift while the WOFF2 files load. */
+@font-face {
+  font-family: "Geologica Fallback";
+  src: local("Arial"), local("Liberation Sans"), local("Helvetica");
+  size-adjust: 111%;
+  ascent-override: 88%;
+  descent-override: 25%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Fixel Fallback";
+  src: local("Arial"), local("Liberation Sans"), local("Helvetica");
+  size-adjust: 110%;
+  ascent-override: 82%;
+  descent-override: 17%;
+  line-gap-override: 0%;
+}
+
+:root {
+  /* Colour — concept §8.3 */
+  --color-bg: #F6F7F3;
+  --color-surface: #E3EDE6;
+  --color-text: #10211D;
+  --color-text-muted: #4A5A55;
+  --color-brand: #043B33;
+  --color-brand-raised: #0B4A41;
+  --color-brand-line: #2F5E55;
+  --color-on-brand: #F6F7F3;
+  --color-on-brand-muted: #B8CBC4;
+  --color-accent: #EA682E;
+  --color-accent-hover: #DC6129;
+  --color-accent-ink: #10211D;
+  --color-on-accent: var(--color-accent-ink);
+  --color-border: #6E827A;
+  --color-hairline: #C9D6CF;
+  --color-focus: var(--color-brand);
+
+  /* Type — concept §8.4 */
+  --font-display: "Geologica", "Geologica Fallback", system-ui, sans-serif;
+  --font-body: "Fixel Text", "Fixel Fallback", system-ui, sans-serif;
+  --fs-14: 0.875rem;
+  --fs-16: 1rem;
+  --fs-22: 1.375rem;
+  --fs-32: 2rem;
+  --fs-48: 3rem;
+  --fs-h1: clamp(1.75rem, 8.6vw, 4.5rem); /* phone/tablet: «в Івано-Франківську» stays one line down to 320 px (3 lines) */
+  --fs-pointer: 1.75rem;
+  --fs-price-xl: 4rem;
+  --fs-price-l: 3rem;
+  --lh-h1: 0.98;
+  --lh-head: 1.08;
+  --lh-text: 1.55;
+
+  /* Space — 8 px rhythm, concept §8.5 */
+  --s-1: 0.5rem;
+  --s-2: 1rem;
+  --s-3: 1.5rem;
+  --s-4: 2.5rem;
+  --s-5: 4rem;
+  --s-6: 6rem;
+  --s-7: 9rem;
+  --section-gap: 5.5rem;
+  --gap: 1.5rem;
+
+  /* Shape and motion */
+  --radius: 6px;
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 500ms;
+  --header-h: 64px;
+  --bar-h: 72px;
+
+  /* Layout: base .container uses --space as the side gutter */
+  --space: 20px;
+  --container: 1312px;
+}
+
+@media (min-width: 768px) {
+  :root { --space: 32px; --fs-pointer: 2.25rem; }
+}
+@media (min-width: 1024px) {
+  :root { --fs-h1: clamp(2.75rem, 5.6vw, 5.25rem); /* concept 6.6vw/104px lowered: three lines at 1440 */ --fs-16: 1.0625rem; --header-h: 72px; --section-gap: 9rem; --fs-price-xl: 6rem; --fs-price-l: 4rem; --fs-pointer: 2.5rem; }
+}
+@media (min-width: 1280px) {
+  :root { --space: 64px; --fs-pointer: 3rem; }
+}

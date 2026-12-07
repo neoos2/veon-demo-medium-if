@@ -1,0 +1,48 @@
+---
+import Section from "./Section.astro";
+import Icon from "./Icon.astro";
+import FutureLink from "./FutureLink.astro";
+import BookButton from "./BookButton.astro";
+import { situations, FUTURE } from "../data/clinic";
+---
+<Section id="situations" rec="SM-R010" class="section situations">
+  <div class="container">
+    <div class="section__head">
+      <h2>З чим ви прийшли?</h2>
+      <p class="section__lead">Ціни — з прайсу клініки на сторінках послуг. Точну вартість лікар назве на консультації, після огляду.</p>
+    </div>
+    <div class="sits" data-sits>
+      {situations.map((s, i) => (
+        <div class="sit" data-sit={s.id}>
+          <h3 class="sit__h">
+            <button class="sit__btn" type="button" id={`sit-btn-${s.id}`} aria-expanded={i === 0 ? "true" : "false"} aria-controls={`sit-${s.id}`}>
+              <span class="sit__label">{s.title}</span>
+              <Icon name="down" class="sit__chev" />
+            </button>
+          </h3>
+          <div class="sit__panel" id={`sit-${s.id}`} role="region" aria-labelledby={`sit-btn-${s.id}`}>
+            <p class="sit__title" aria-hidden="true">{s.title}</p>
+            {s.services.map((svc) => (
+              <div class="svc">
+                <h4 class="svc__name"><FutureLink note={FUTURE}>{svc.name}</FutureLink></h4>
+                {svc.lines.length > 0 && (
+                  <ul class="price">
+                    {svc.lines.map((l) => (
+                      <li class="price__row"><span class="price__name">{l.name}</span><span class="price__v">{l.price}</span></li>
+                    ))}
+                  </ul>
+                )}
+                {svc.note && <p class="svc__note">{svc.note}</p>}
+              </div>
+            ))}
+            <div class="sit__foot">
+              <p class="sit__foot-note">Вартість уточнюється на консультації.</p>
+              <BookButton />
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+    <p class="sits__more"><FutureLink note={FUTURE}>Усі ціни</FutureLink></p>
+  </div>
+</Section>

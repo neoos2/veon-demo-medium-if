@@ -1,0 +1,49 @@
+---
+import Logo from "./Logo.astro";
+import Icon from "./Icon.astro";
+import BookButton from "./BookButton.astro";
+import Phones from "./Phones.astro";
+import { contacts } from "../data/clinic";
+// On the homepage the menu items are anchors; elsewhere (404) they lead back to the homepage sections.
+interface Props { prefix?: string; }
+const { prefix = "" } = Astro.props;
+const nav = [
+  { href: `${prefix}#situations`, label: "Послуги і ціни" },
+  { href: `${prefix}#first-visit`, label: "Перший візит" },
+  { href: `${prefix}#clinic`, label: "Клініка" },
+  { href: `${prefix}#doctors`, label: "Лікарі" },
+  { href: `${prefix}#contacts`, label: "Контакти" },
+];
+const main = contacts.phones[0];
+---
+<header class="site-header">
+  <div class="container site-header__inner">
+    <Logo class="site-header__logo" />
+    <nav class="site-nav" aria-label="Розділи сторінки">
+      <ul class="site-nav__list">
+        {nav.map((n) => <li><a class="site-nav__link" href={n.href}>{n.label}</a></li>)}
+      </ul>
+    </nav>
+    <div class="site-header__actions">
+      <a class="site-header__phone" href={main.href}>
+        <Icon name="phone" />
+        <span class="site-header__phone-text">{main.label}</span>
+        <span class="visually-hidden site-header__phone-sr">Зателефонувати {main.label}</span>
+      </a>
+      <BookButton class="site-header__book" />
+      <details class="menu" data-menu>
+        <summary class="menu__toggle">Меню</summary>
+        <div class="menu__panel">
+          <nav aria-label="Меню">
+            <ul class="menu__list">
+              {nav.map((n) => <li><a class="menu__link" href={n.href}>{n.label}</a></li>)}
+            </ul>
+          </nav>
+          <Phones class="menu__phones" />
+          <a class="menu__mail" href={`mailto:${contacts.email}`}>{contacts.email}</a>
+          <BookButton class="menu__book" />
+        </div>
+      </details>
+    </div>
+  </div>
+</header>

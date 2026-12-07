@@ -1,0 +1,17 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import "../styles/site.css";
+---
+<Base lang="uk" title="Сторінку не знайдено — Medium" description="Такої сторінки немає. Поверніться на головну стоматології Medium.">
+  <Header slot="header" prefix={import.meta.env.BASE_URL} />
+  <section class="section notfound">
+    <div class="container">
+      <h1 class="notfound__title">Такої сторінки немає</h1>
+      <p class="section__lead">Можливо, адресу змінено. Усе головне — на головній сторінці.</p>
+      <p class="notfound__back"><a class="btn btn--line" href={import.meta.env.BASE_URL}>На головну</a></p>
+    </div>
+  </section>
+  <Footer slot="footer" />
+</Base>

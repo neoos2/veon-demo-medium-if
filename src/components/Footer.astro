@@ -1,0 +1,30 @@
+---
+import Logo from "./Logo.astro";
+import Phones from "./Phones.astro";
+import FutureLink from "./FutureLink.astro";
+import { contacts, FUTURE } from "../data/clinic";
+---
+<footer class="site-footer">
+  <div class="container site-footer__grid">
+    <div class="site-footer__col">
+      <Logo />
+      <p class="site-footer__muted">Сімейна стоматологія в&nbsp;Івано-Франківську</p>
+    </div>
+    <div class="site-footer__col">
+      <Phones />
+      <a href={`mailto:${contacts.email}`}>{contacts.email}</a>
+      <p class="site-footer__muted">{contacts.address}</p>
+      <p class="site-footer__muted">{contacts.hours}</p>
+    </div>
+    <ul class="site-footer__links site-footer__col">
+      <li><FutureLink note={FUTURE}>Відгуки</FutureLink></li>
+      <li><FutureLink note={FUTURE}>Політика конфіденційності</FutureLink></li>
+      <li><FutureLink note={FUTURE}>Договір оферти</FutureLink></li>
+    </ul>
+    <ul class="site-footer__links site-footer__col">
+      <li><a href={contacts.instagram} target="_blank" rel="noopener">Instagram<span class="visually-hidden"> (відкриється в новій вкладці)</span></a></li>
+      <li><a href={contacts.facebook} target="_blank" rel="noopener">Facebook<span class="visually-hidden"> (відкриється в новій вкладці)</span></a></li>
+      <li class="site-footer__muted">© Medium</li>
+    </ul>
+  </div>
+</footer>

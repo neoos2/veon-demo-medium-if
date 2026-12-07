@@ -1,0 +1,37 @@
+---
+import { Picture } from "astro:assets";
+import Section from "./Section.astro";
+import FutureLink from "./FutureLink.astro";
+import BookButton from "./BookButton.astro";
+import { doctors, FUTURE } from "../data/clinic";
+import kostiantyn from "../assets/img/kostiantyn-shevchyk.jpg";
+import nataliia from "../assets/img/nataliia-shevchyk.jpg";
+import roman from "../assets/img/roman-vynnychuk.jpg";
+import yurii from "../assets/img/yurii-shevchyk.jpg";
+import tetiana from "../assets/img/tetiana-illich.jpg";
+import iryna from "../assets/img/iryna-volkova.jpg";
+const photos = { kostiantyn, nataliia, roman, yurii, tetiana, iryna } as const;
+---
+<Section id="doctors" class="section doctors">
+  <div class="container">
+    <div class="section__head">
+      <h2>Лікарі</h2>
+      <p class="section__lead">До кого ви прийдете на прийом.</p>
+    </div>
+    <ul class="doctors__list" data-reveal>
+      {doctors.map((d) => (
+        <li class="doc">
+          <div class="doc__frame">
+            <Picture src={photos[d.id]} formats={["avif", "webp"]} widths={[220, 340, 510]} sizes="(min-width: 1280px) 200px, (min-width: 768px) 30vw, 45vw" alt={`${d.name}, ${d.role.toLowerCase()}`} loading="lazy" />
+          </div>
+          <h3 class="doc__name"><FutureLink note={FUTURE}>{d.name}</FutureLink></h3>
+          <p class="doc__role">{d.role}</p>
+        </li>
+      ))}
+    </ul>
+    <div class="doctors__actions">
+      <BookButton />
+      <FutureLink note={FUTURE}>Уся команда</FutureLink>
+    </div>
+  </div>
+</Section>
